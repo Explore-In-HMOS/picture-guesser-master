@@ -4,26 +4,26 @@ import { GameImage, GameData, JigsawPiece } from '../common/GameTypes';
 import { ArcButton, ArcButtonOptions, ArcButtonPosition, ArcButtonStyleMode, ColorMetrics } from '@kit.ArkUI';
 import { RandomGenerator } from '../utils/RandomGenerator';
 
+@Builder
+export function GamePageBuilder() {
+  GamePage()
+}
+
 @Entry
 @Component
 struct GamePage {
   @State currentImage: GameImage = this.getInitialImage();
-  @State score: number = 0;
-  @State lives: number = 3;
+  pathStack: NavPathStack = new NavPathStack()
+  @StorageLink('lives') lives: number = 3
+  @StorageLink('imageId') imageId: number = 0
+  @StorageLink('score') score: number = 0
   @State jigsawPieces: JigsawPiece[] = [];
   @State gridSize: number = 2;
   private imageDatabase: GameImage[] = GameData.getImageDatabase();
 
   aboutToAppear() {
-    const params = router.getParams() as Record<string, number>;
-    if (params) {
-      this.score = params.score || this.score;
-      this.lives = params.lives || this.lives;
       this.currentImage = this.getRandomImage();
       this.generateJigsawPuzzle();
-    } else {
-      this.generateJigsawPuzzle();
-    }
   }
 
   private getInitialImage(): GameImage {
@@ -55,14 +55,16 @@ struct GamePage {
   }
 
   build() {
-    Column() {
-      this.BuildHeader()
-      this.BuildJigsawArea()
-      this.BuildControls()
+    NavDestination() {
+      Column() {
+        this.BuildHeader()
+        this.BuildJigsawArea()
+        this.BuildControls()
+      }
+      .width('100%')
+      .height('100%')
+      .backgroundColor('#000000')
     }
-    .width('100%')
-    .height('100%')
-    .backgroundColor('#000000')
   }
 
   @Builder
@@ -186,14 +188,10 @@ struct GamePage {
   }
 
   private navigateToGuessPage() {
-    router.pushUrl({
-      url: 'pages/InputPage',
-      params: {
-        imageId: this.currentImage.id,
-        currentScore: this.score,
-        currentLives: this.lives
-      }
-    });
-  }
 
+    this.pathStack.pushPath({
+      name: 'InputPage',
+      param: this.pathStack
+    })
+  }
 }

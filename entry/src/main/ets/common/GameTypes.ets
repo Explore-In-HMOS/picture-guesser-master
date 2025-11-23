@@ -121,9 +121,9 @@ export class GameData {
     const newArray = [...array];
     for (let i = newArray.length - 1; i > 0; i--) {
       const j = Math.floor(RandomGenerator.random() * (i + 1));
-      let generatedDestructArray_1 = [newArray[j], newArray[i]];
-      newArray[i] = generatedDestructArray_1[0];
-      newArray[j] = generatedDestructArray_1[1];
+      let generatedDestructArray = [newArray[j], newArray[i]];
+      newArray[i] = generatedDestructArray[0];
+      newArray[j] = generatedDestructArray[1];
     }
     return newArray;
   }

@@ -1,35 +1,34 @@
 // entry/src/main/ets/pages/ResultPage.ets
-import router from '@ohos.router';
 import { GameImage, GameData } from '../common/GameTypes';
+import { router } from '@kit.ArkUI';
+
+@Builder
+export function ResultPageBuilder() {
+  ResultPage()
+}
 
 @Entry
 @Component
 struct ResultPage {
   @State currentImage: GameImage = new GameImage();
-  @State userGuess: string = '';
-  @State score: number = 0;
-  @State lives: number = 3;
+  pathStack: NavPathStack = new NavPathStack()
+  @StorageLink('lives') lives: number = 3
+  @StorageLink('userGuess') userGuess: string = ' '
+  @StorageLink('imageId') imageId: number = 0
+  @StorageLink('score') score: number = 0
   @State isCorrect: boolean = false;
 
   onBackPress(): boolean | void {
     this.restartGame();
   }
 
+
   aboutToAppear() {
-    const params = router.getParams() as Record<string, number | string>;
-    if (params) {
-      this.score = params.currentScore as number || 0;
-      this.lives = params.currentLives as number || 3;
-      this.userGuess = params.userGuess as string || '';
-
       // Find the image and check answer
-      const imageId = params.imageId as number;
-      this.currentImage = this.findImageById(imageId);
+      this.currentImage = this.findImageById(this.imageId);
       this.isCorrect = this.checkAnswer();
-
       // Update score
       this.updateScore();
-    }
   }
 
   private findImageById(id: number): GameImage {
@@ -61,8 +60,10 @@ struct ResultPage {
   }
 
   build() {
-    Column() {
-      this.BuildResultArea()
+    NavDestination() {
+      Column() {
+        this.BuildResultArea()
+      }
     }
   }
 
@@ -109,23 +110,17 @@ struct ResultPage {
       this.restartGame();
       return;
     }
+    this.pathStack.pushPath({
+      name: 'GamePage',
+      param: this.pathStack
+    })
 
-    router.pushUrl({
-      url: 'pages/GamePage',
-      params: {
-        score: this.score,
-        lives: this.lives
-      }
-    });
   }
 
   private restartGame() {
-    router.pushUrl({
-      url: 'pages/Index',
-      params: {
-        score: 0,
-        lives: 3
-      }
-    });
+    this.pathStack.pushPath({
+      name: 'Index',
+      param: this.pathStack
+    })
   }
 }

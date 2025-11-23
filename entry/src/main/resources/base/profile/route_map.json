@@ -1,0 +1,52 @@
+{
+  "routerMap": [
+    {
+      "name": "GamePage",
+      "pageSourceFile": "src/main/ets/pages/GamePage.ets",
+      "buildFunction": "GamePageBuilder",
+      "data": {
+        "description": "this is GamePage"
+      }
+    },
+    {
+      "name": "GuessPage",
+      "pageSourceFile": "src/main/ets/pages/GuessPage.ets",
+      "buildFunction": "GuessPageBuilder",
+      "data": {
+        "description": "this is GuessPage"
+      }
+    },
+    {
+      "name": "ScorePage",
+      "pageSourceFile": "src/main/ets/pages/ScorePage.ets",
+      "buildFunction": "ScorePageBuilder",
+      "data": {
+        "description": "this is PageOne"
+      }
+    },
+    {
+      "name": "ResultPage",
+      "pageSourceFile": "src/main/ets/pages/ResultPage.ets",
+      "buildFunction": "ResultPageBuilder",
+      "data": {
+        "description": "this is ResultPage"
+      }
+    },
+    {
+      "name": "InputPage",
+      "pageSourceFile": "src/main/ets/pages/InputPage.ets",
+      "buildFunction": "InputPageBuilder",
+      "data": {
+        "description": "this is InputPage"
+      }
+    },
+    {
+      "name": "HelpPage",
+      "pageSourceFile": "src/main/ets/pages/HelpPage.ets",
+      "buildFunction": "HelpPageBuilder",
+      "data": {
+        "description": "this is HelpPage"
+      }
+    }
+  ]
+}

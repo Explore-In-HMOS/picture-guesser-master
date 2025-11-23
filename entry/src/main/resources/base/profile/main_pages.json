@@ -6,7 +6,6 @@
     "pages/ResultPage",
     "pages/HelpPage",
     "pages/ScorePage",
-    "pages/InputPage",
-    "pages/ScorePagePref"
+    "pages/InputPage"
   ]
 }
