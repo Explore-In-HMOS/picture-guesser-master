@@ -1,8 +1,9 @@
-> **Note:** To access all shared projects, get information about environment setup, and view other guides, please visit [Explore-In-HMOS-Wearable Index](https://github.com/Explore-In-HMOS-Wearable/hmos-index).
+> **Note:** To access all shared projects, get information about environment setup, and view other guides, please visit 
 
-# Picture Guess Master
+# Picture-Guesser-Master
 
-This is a simple picture guessing game application demonstrating jigsaw puzzle gameplay capabilities. The app provides image puzzle presentation and guessing mechanics and score tracking features.
+This is a simple picture guessing game application demonstrating jigsaw puzzle gameplay capabilities. 
+The app provides image puzzle presentation and guessing mechanics and score tracking features.
 
 # Preview
 

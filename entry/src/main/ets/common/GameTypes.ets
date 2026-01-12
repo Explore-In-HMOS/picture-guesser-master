@@ -1,6 +1,5 @@
 import { RandomGenerator } from '../utils/RandomGenerator';
 
-// entry/src/main/ets/common/GameTypes.ets
 export class GameImage {
   id: number = 0;
   originalImage: Resource = $r('app.media.placeholder');
@@ -90,7 +89,6 @@ export class GameData {
     }
   }
 
-
   static getQuickOptions(): string[] {
     return ['Cat', 'Car', 'Ball', 'Tree', 'Phone', 'Dog', 'House', 'Book', 'Apple', 'Food'];
   }
@@ -121,7 +119,7 @@ export class GameData {
     const newArray = [...array];
     for (let i = newArray.length - 1; i > 0; i--) {
       const j = Math.floor(RandomGenerator.random() * (i + 1));
-      let generatedDestructArray = [newArray[j], newArray[i]];
+      const generatedDestructArray = [newArray[j], newArray[i]];
       newArray[i] = generatedDestructArray[0];
       newArray[j] = generatedDestructArray[1];
     }

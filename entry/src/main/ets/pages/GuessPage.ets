@@ -1,5 +1,4 @@
-// entry/src/main/ets/pages/GuessPage.ets
-import router from '@ohos.router';
+
 import { GameImage, GameData } from '../common/GameTypes';
 
 @Builder

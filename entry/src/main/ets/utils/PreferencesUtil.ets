@@ -69,7 +69,6 @@ export class PreferencesUtil {
       }
       return defaultValue;
     } catch (error) {
-      Logger.error(TAG, `Failed to get preference for key '${key}'. Code:${error.code}, message:${error.message}`);
       return defaultValue;
     }
   }
@@ -84,7 +83,6 @@ export class PreferencesUtil {
       const value = preferences.getSync(key, defaultValue);
       return Number(value) || defaultValue;
     } catch (error) {
-      Logger.error(TAG, `Failed to get number preference for key '${key}'. Code:${error.code}, message:${error.message}`);
       return defaultValue;
     }
   }
@@ -96,7 +94,7 @@ export class PreferencesUtil {
   addFormId(preferences: preferences.Preferences, formId: string): void {
     try {
       if (preferences.hasSync('formIdList')) {
-        let formIds = this.getFormIds(preferences);
+        const formIds = this.getFormIds(preferences);
         if (formIds.indexOf(formId) === -1) {
           formIds.push(formId);
           this.preferencesPut(preferences, 'formIdList', formIds);
@@ -110,17 +108,16 @@ export class PreferencesUtil {
     }
   }
 
-
   removeFormId(context: Context, formId: string) {
     try {
-      let preferences = this.getPreferences(context);
+      const preferences = this.getPreferences(context);
       if (preferences === null) {
         Logger.error(TAG, `preferences is null`);
         return;
       }
       if (preferences.hasSync('formIdList')) {
-        let formIds = this.getFormIds(preferences);
-        let index = formIds.indexOf(formId);
+        const formIds = this.getFormIds(preferences);
+        const index = formIds.indexOf(formId);
         if (index !== -1) {
           formIds.splice(index, 1);
         }

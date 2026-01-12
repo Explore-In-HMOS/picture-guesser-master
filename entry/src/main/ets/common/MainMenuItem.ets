@@ -1,4 +1,4 @@
 export interface MainMenuItem {
   name: string,
-  url: string,
+  url: string
 }

@@ -1,4 +1,3 @@
-import router from '@ohos.router';
 import { GameData, GameImage } from '../common/GameTypes';
 import { ArcButton, ArcButtonOptions, ArcButtonPosition, ArcButtonStyleMode } from '@kit.ArkUI';
 
@@ -11,12 +10,11 @@ export function InputPageBuilder() {
 @Component
 export struct InputPage {
   @State userInput: string = ''
-  @State currentImage: GameImage = new GameImage();
+  private currentImage: GameImage = new GameImage();
   @StorageLink('lives') lives: number = 3
   @StorageLink('imageId') imageId: number = 0
   @StorageLink('score') score: number = 0
   @StorageLink('userGuess') userGuess: string = ' '
-  @State isCorrect: boolean = false;
   pathStack: NavPathStack = new NavPathStack()
 
   aboutToAppear() {

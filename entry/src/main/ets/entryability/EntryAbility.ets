@@ -1,4 +1,4 @@
-// entry/src/main/ets/entryability/EntryAbility.ts
+
 import UIAbility from '@ohos.app.ability.UIAbility';
 import window from '@ohos.window';
 import { hilog } from '@kit.PerformanceAnalysisKit';
@@ -23,7 +23,6 @@ export default class EntryAbility extends UIAbility {
         console.error('Failed to get main window');
         return;
       }
-      mainWindow.setFullScreen(true);
     });
 
     windowStage.loadContent('pages/Index', (err) => {

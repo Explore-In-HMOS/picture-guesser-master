@@ -1,5 +1,4 @@
-// entry/src/main/ets/pages/GamePage.ets
-import router from '@ohos.router';
+
 import { GameImage, GameData, JigsawPiece } from '../common/GameTypes';
 import { ArcButton, ArcButtonOptions, ArcButtonPosition, ArcButtonStyleMode, ColorMetrics } from '@kit.ArkUI';
 import { RandomGenerator } from '../utils/RandomGenerator';
@@ -98,13 +97,13 @@ struct GamePage {
 
       // Jigsaw Puzzle Grid
       Grid() {
-        ForEach(this.jigsawPieces, (piece: JigsawPiece) => {
+        ForEach(this.jigsawPieces, (piece: JigsawPiece, index: number) => {
           GridItem() {
             this.BuildJigsawPiece(piece)
           }
           .width('100%')
           .height('100%')
-        })
+        }, (piece: string, index: number) => piece)
       }
       .columnsTemplate(this.generateColumnsTemplate())
       .rowsTemplate(this.generateRowsTemplate())

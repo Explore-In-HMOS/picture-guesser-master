@@ -1,6 +1,5 @@
-// entry/src/main/ets/pages/ResultPage.ets
+
 import { GameImage, GameData } from '../common/GameTypes';
-import { router } from '@kit.ArkUI';
 
 @Builder
 export function ResultPageBuilder() {
@@ -21,7 +20,6 @@ struct ResultPage {
   onBackPress(): boolean | void {
     this.restartGame();
   }
-
 
   aboutToAppear() {
       // Find the image and check answer

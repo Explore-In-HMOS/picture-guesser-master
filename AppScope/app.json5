@@ -1,6 +1,6 @@
 {
   "app": {
-    "bundleName": "com.hmosdemos.pictureguesser",
+    "bundleName": "com.hmosdemos.wearable.picture_guesser_master",
     "vendor": "hmosdemos",
     "versionCode": 1000000,
     "versionName": "1.0.0",

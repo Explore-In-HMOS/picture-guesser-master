@@ -1,6 +1,3 @@
-// entry/src/main/ets/pages/HelpPage.ets
-import router from '@ohos.router';
-
 @Builder
 export function HelpPageBuilder() {
   HelpPage()

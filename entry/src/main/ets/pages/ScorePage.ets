@@ -1,4 +1,4 @@
-// entry/src/main/ets/pages/ScorePage.ets
+
 import preferences from '@ohos.data.preferences';
 
 @Builder
@@ -33,7 +33,7 @@ struct ScorePage {
 
   async loadScores() {
     try {
-      this.prefs = await preferences.getPreferences(this.getUIContext()!.getHostContext()!,'GameScores')
+      this.prefs = await preferences.getPreferences(this.getUIContext()!.getHostContext()!, 'GameScores')
       const savedScores = await this.prefs.get('highScores', '0,0,0,0,0');
       this.highScores = savedScores.toString().split(',').map(score => parseInt(score));
     } catch (error) {
@@ -86,8 +86,9 @@ struct ScorePage {
               .backgroundColor(this.getRowColor(index))
               .borderRadius(5)
             }
-          })
+          }, (score: string, index: number) => score)
         }
+        .height('90%')
         .width('90%')
         .layoutWeight(1)
 

@@ -1,21 +1,18 @@
-// entry/src/main/ets/pages/Index.ets
 import { MainMenuItem } from '../common/MainMenuItem';
 import { mainMenuItems } from '../viewModel/MainMenuItems';
-import { ArcList, ArcListItem, ArcListAttribute, ArcListItemAttribute , ComponentContent, LengthMetrics } from '@kit.ArkUI';
+import {
+  ArcList,
+  ArcListItem,
+  ArcListAttribute,
+  ArcListItemAttribute,
+  ComponentContent,
+  LengthMetrics
+} from '@kit.ArkUI';
 
-AppStorage.setOrCreate('lives', 3 );
-AppStorage.setOrCreate('imageId', 0 );
-AppStorage.setOrCreate('userGuess', ' ' );
-AppStorage.setOrCreate('score', 0 );
-
-@Builder
-function buildText() {
-  Column() {
-    Text('Picture Guess Master')
-      .fontSize('36px')
-      .fontWeight(FontWeight.Bold)
-  }
-}
+AppStorage.setOrCreate('lives', 3);
+AppStorage.setOrCreate('imageId', 0);
+AppStorage.setOrCreate('userGuess', ' ');
+AppStorage.setOrCreate('score', 0);
 
 @Entry
 @Component
@@ -27,34 +24,29 @@ struct Index {
   @StorageLink('lives') lives: number = 3
   @StorageLink('score') score: number = 0
   @StorageLink('imageId') imageId: number = 0
-  tabBar1: ComponentContent<Object> = new ComponentContent(this.context, wrapBuilder(buildText));
-  private watchSize: string = '466px'
-  private listSize: string = '410px'
+  private watchSize: string = '430px'
+  private listSize: string = '400px'
 
   build() {
     Navigation(this.pathStack) {
       Column() {
+        Text('Picture Guess Master')
         Stack() {
-          ArcList({ initialIndex: 0, header: this.tabBar1 }) {
-            ForEach(this.mainMenuItems, (item: MainMenuItem) => {
+          ArcList({ initialIndex: 0}) {
+            ForEach(this.mainMenuItems, (item: MainMenuItem, index: number) => {
               ArcListItem() {
                 Button({ type: ButtonType.Capsule }) {
                   Row() {
                     Text(`${item.name}`)
-                      .fontSize('36px')
-                      .fontColor(Color.Black)
                       .fontWeight(FontWeight.Bold)
                   }
                   .justifyContent(FlexAlign.Center)
                   .width('100%')
                 }
                 .width(this.listSize)
-                .height('100px')
-                .fontSize('24px')
+                .height('10%')
                 .fontColor(Color.Black)
-                .fontWeight(FontWeight.Bold)
                 .focusable(true)
-                .opacity(0.9)
                 .focusOnTouch(true)
                 .backgroundColor('#f0f8ff')
               }.align(Alignment.Center).onClick(() => {
@@ -63,7 +55,7 @@ struct Index {
                   param: this.pathStack
                 })
               })
-            }, (item: string, index: number) => item + index)
+            }, (item: string, index: number) => item)
           }
           .space(LengthMetrics.px(10))
           .borderRadius(this.watchSize)
@@ -79,6 +71,6 @@ struct Index {
       }
       .height('100%')
       .width('100%')
-    }
+    }.hideTitleBar(true)
   }
 }
